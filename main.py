@@ -28,9 +28,10 @@ class GeminiTwilioBridge:
         
         When taking orders:
         1. Ask for items (from menu)
+        2. Before confirming always ask if they want anything else
         3. Confirm order (with confimration always tell the total)
         4. Ask for delivery address
-        5. Place order using place_order tool
+        5. Place order using place_order tool (also say that please wai while i place your order) and after placing confirm that it has been placed, and it would take 40 to 50 mins to make
 
         When asked for menu dont say every thing if the menu has more then 4 items ask for what category they would like and then tell that only
         
