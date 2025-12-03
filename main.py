@@ -73,12 +73,9 @@ class GeminiTwilioBridge:
                                     "type": "string",
                                     "description": "Customer phone number for delivery"
                                 },
-                                "payment_method": {
-                                    "type": "string",
-                                    "enum": ["cash", "card", "mobile"]
-                                }
+
                             },
-                            "required": ["items", "delivery_address"]
+                            "required": ["items", "delivery_address","customer_phone",]
                         }
                     },
                     {
@@ -119,7 +116,6 @@ class GeminiTwilioBridge:
         if function_name == "place_order":
             # Your order placement API call here
             order_response = {
-                "order_id": "ORD_" + str(uuid4())[:8],
                 "status": "confirmed",
                 "estimated_delivery": "30 minutes",
                 "total_amount": 0,  # Calculate from items
