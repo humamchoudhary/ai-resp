@@ -2,6 +2,7 @@ from uuid import uuid4
 import os
 import json
 import base64
+import audioop
 import asyncio
 from quart import Quart, websocket
 from google import genai
@@ -30,15 +31,17 @@ class GeminiTwilioBridge:
         3. Confirm order (with confimration always tell the total)
         4. Ask for delivery address
         5. Place order using place_order tool
+
+        When asked for menu dont say every thing if the menu has more then 4 items ask for what category they would like and then tell that only
         
         If customer asks anything not related to ordering, politely redirect to ordering.
         Always respond in same language as customer.
         """
-        
         # Minimal config for speed
         self.config = {
             "response_modalities": ["AUDIO"],
-            "enable_affective_dialog":False,     
+
+"enable_affective_dialog":False,     
             "thinking_config": {"thinking_budget": 1},  # Minimal thinking
             "systemInstruction": self.system_instruction,
             "tools": [{
